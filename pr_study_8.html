@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Responsibility 穴埋め暗記</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#1e293b;min-height:100vh}
+#root{max-width:1100px;margin:0 auto;padding:12px 12px 80px}
+/* ---------- typography ---------- */
+.app-title{font-size:1.4rem;font-weight:800;color:#0f172a;letter-spacing:-.02em}
+.app-sub{font-size:.78rem;color:#64748b;margin-top:2px}
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:2px solid #e2e8f0}
+.tab{padding:9px 16px;border:none;background:none;cursor:pointer;font-size:.85rem;font-weight:600;color:#64748b;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.tab.active{color:#4f46e5;border-bottom-color:#4f46e5}
+/* ---------- settings ---------- */
+.settings-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:16px}
+.settings-box h2{font-size:1rem;font-weight:700;margin-bottom:10px}
+.form-row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-row label{font-size:.78rem;font-weight:600;color:#475569}
+.form-row input{border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;font-size:16px;width:100%;max-width:440px}
+.form-row input:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px #e0e7ff}
+.form-hint{font-size:.73rem;color:#94a3b8;margin-top:3px}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 16px;border-radius:8px;border:1.5px solid #cbd5e1;background:#fff;font-size:.84rem;font-weight:600;cursor:pointer;color:#374151;transition:all .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:40px}
+.btn:hover{background:#f8fafc;border-color:#94a3b8}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:#4f46e5;color:#fff;border-color:#4f46e5}.btn.primary:hover{background:#4338ca}
+.btn.success{background:#059669;color:#fff;border-color:#059669}.btn.success:hover{background:#047857}
+.btn.sm{padding:6px 12px;font-size:.78rem;min-height:34px}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+/* ---------- progress ---------- */
+.progress-wrap{margin:10px 0 14px}
+.prog-label{font-size:.77rem;color:#64748b;display:flex;justify-content:space-between;margin-bottom:4px}
+.prog-bar{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#8b5cf6);transition:width .4s}
+/* ---------- layout ---------- */
+.study-layout{display:grid;grid-template-columns:260px 1fr;gap:14px}
+/* mobile: sidebar accordion */
+@media(max-width:719px){
+  .study-layout{grid-template-columns:1fr}
+  .sidebar{max-height:none}
+  .sidebar-collapse{display:block}
+  .sidebar-body{display:none}
+  .sidebar-body.open{display:flex;flex-direction:column}
+  .card-list{max-height:220px}
+  .app-title{font-size:1.15rem}
+  .card-lines{font-size:.88rem}
+  .card-body{padding:10px 12px}
+  .ans-section{padding:0 12px 12px}
+  .card-topbar{padding:10px 12px;gap:7px}
+  .card-nav{padding:7px 12px}
+  .cheading{font-size:.9rem}
+  .review-banner,.review-done{margin:8px 12px 0}
+  .note-section{padding:0 12px 12px;padding-top:9px}
+  .ainput{font-size:16px;padding:10px 10px} /* prevent iOS zoom */
+  .ans-row{flex-wrap:wrap}
+  .acorrect{max-width:100%;white-space:normal}
+  .form-row input{max-width:100%}
+  #root{padding:10px 10px 90px}
+}
+@media(min-width:720px){
+  .sidebar-collapse{display:none}
+  .sidebar-body{display:flex;flex-direction:column;flex:1;overflow:hidden}
+}
+/* ---------- sidebar ---------- */
+.sidebar{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.sidebar-header-txt{font-size:.8rem;font-weight:700;color:#374151}
+.sidebar-arrow{font-size:.8rem;color:#94a3b8;transition:transform .2s}
+.sidebar-arrow.open{transform:rotate(180deg)}
+.sidebar-tools{padding:9px;border-bottom:1px solid #f1f5f9;display:flex;flex-direction:column;gap:6px}
+.sidebar-tools input{border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;font-size:16px;width:100%}
+.sidebar-tools input:focus{outline:none;border-color:#818cf8}
+.seg{display:flex;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden}
+.seg button{flex:1;padding:7px 0;font-size:.74rem;font-weight:600;border:none;background:#fff;cursor:pointer;color:#64748b;transition:all .1s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.seg button.on{background:#1e293b;color:#fff}
+.card-list{overflow-y:auto;flex:1;max-height:calc(100vh - 260px)}
+.card-item{width:100%;text-align:left;padding:10px 11px;display:flex;align-items:flex-start;gap:7px;border:none;background:none;cursor:pointer;border-bottom:1px solid #f8fafc;transition:background .1s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card-item:hover{background:#f8fafc}
+.card-item.active{background:#eef2ff}
+.cnum{flex-shrink:0;width:24px;height:24px;display:grid;place-items:center;border-radius:4px;font-size:.68rem;font-weight:700;background:#f1f5f9;color:#64748b}
+.card-item.active .cnum{background:#4f46e5;color:#fff}
+.ctitle{flex:1;font-size:.78rem;line-height:1.35;color:#374151;text-align:left}
+.cbadge{display:flex;gap:3px;flex-shrink:0;align-items:center}
+/* ---------- card area ---------- */
+.card-area{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+.card-topbar{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid #f1f5f9;flex-wrap:wrap}
+.cid{width:34px;height:34px;display:grid;place-items:center;border-radius:7px;background:#0f172a;color:#fff;font-weight:800;font-size:.88rem;flex-shrink:0}
+.cheading{flex:1;font-size:1rem;font-weight:800;color:#0f172a;line-height:1.3;min-width:0}
+.mode-seg{display:flex;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden;flex-shrink:0}
+.mode-seg button{padding:7px 12px;font-size:.78rem;font-weight:600;border:none;background:#fff;cursor:pointer;color:#64748b;transition:all .1s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:36px}
+.mode-seg button.on{background:#4f46e5;color:#fff}
+.flag-btn{background:none;border:1.5px solid #e2e8f0;border-radius:6px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:#94a3b8;transition:all .1s;flex-shrink:0;min-height:36px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flag-btn.on{border-color:#f59e0b;color:#d97706;background:#fffbeb}
+/* ---------- nav ---------- */
+.card-nav{display:flex;align-items:center;gap:8px;padding:8px 15px;border-bottom:1px solid #f1f5f9}
+.nav-info{font-size:.77rem;color:#64748b;flex:1;text-align:center;min-width:0}
+/* ---------- banners ---------- */
+.review-banner{background:linear-gradient(135deg,#fef3c7,#fde68a);border:1.5px solid #f59e0b;border-radius:8px;padding:10px 13px;margin:10px 15px 0;display:flex;align-items:flex-start;gap:9px}
+.review-banner-txt{font-size:.8rem;color:#78350f;font-weight:600;flex:1;line-height:1.5}
+.review-done{background:linear-gradient(135deg,#d1fae5,#a7f3d0);border:1.5px solid #34d399;border-radius:8px;padding:10px 13px;margin:10px 15px 0;display:flex;align-items:center;gap:9px}
+.review-done-txt{font-size:.8rem;color:#065f46;font-weight:600;flex:1}
+/* ---------- card body ---------- */
+.card-body{padding:13px 15px}
+.card-lines{font-size:.92rem;color:#1e293b;display:flex;flex-direction:column;gap:7px}
+.line-row{display:flex;gap:7px;line-height:1.65}
+.line-dash{color:#94a3b8;flex-shrink:0;padding-top:1px;user-select:none}
+/* ---------- blanks ---------- */
+.blank{display:inline-flex;align-items:baseline;margin:0 2px;padding:1px 6px;border-radius:4px;border:1.5px solid #cbd5e1;font-size:.87em;position:relative;vertical-align:baseline}
+.blank.h{background:#e2e8f0;border-color:#cbd5e1;color:transparent}
+.blank.exact{background:#d1fae5;border-color:#10b981;color:#064e3b}
+.blank.partial{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+.blank.wrong{background:#fee2e2;border-color:#f87171;color:#7f1d1d}
+.blank.revealed{background:#fef9c3;border-color:#facc15;color:#1e293b}
+.bnum{font-size:.58em;font-weight:700;vertical-align:super;margin-right:2px;color:#6366f1}
+.bhint{font-size:.57em;vertical-align:sub;margin-left:2px;color:#94a3b8}
+/* ---------- answers ---------- */
+.ans-section{padding:0 15px 13px}
+.ans-title{font-size:.78rem;font-weight:700;color:#475569;margin-bottom:7px;padding-top:10px;border-top:1px solid #f1f5f9}
+.ans-row{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.anum{width:28px;font-size:.79rem;font-weight:700;color:#6366f1;flex-shrink:0}
+.ainput{flex:1;min-width:120px;border:1.5px solid #e2e8f0;border-radius:6px;padding:9px 10px;font-size:.9rem;outline:none;font-family:inherit;transition:border .1s}
+.ainput:focus{border-color:#6366f1;box-shadow:0 0 0 3px #e0e7ff}
+.ainput.exact{border-color:#10b981;background:#d1fae5}
+.ainput.partial{border-color:#f59e0b;background:#fef3c7}
+.ainput.wrong{border-color:#f87171;background:#fee2e2}
+.vchip{flex-shrink:0;font-size:.72rem;font-weight:700;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.vchip.exact{background:#059669;color:#fff}
+.vchip.partial{background:#d97706;color:#fff}
+.vchip.wrong{background:#dc2626;color:#fff}
+.acorrect{font-size:.72rem;color:#64748b;flex-shrink:0;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grade-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.score-sum{font-size:.78rem;color:#475569;margin-top:8px;padding:7px 10px;background:#f8fafc;border-radius:6px}
+.score-sum .ec{color:#059669;font-weight:700}
+.score-sum .pc{color:#d97706;font-weight:700}
+.score-sum .wc{color:#dc2626;font-weight:700}
+/* ---------- edit mode ---------- */
+.edit-hint{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:7px 11px;font-size:.77rem;color:#78350f;margin-bottom:9px}
+.edit-line{padding:2px 4px;border-radius:4px;user-select:text;cursor:text;transition:background .1s;line-height:1.65}
+.edit-line:hover{background:#fef9c3}
+.blank-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.blank-tag{display:inline-flex;align-items:center;gap:4px;background:#fef3c7;border:1px solid #fbbf24;border-radius:5px;padding:4px 8px;font-size:.75rem;color:#78350f}
+.blank-tag b{color:#b45309}
+.blank-tag button{background:none;border:none;cursor:pointer;color:#b45309;font-weight:700;font-size:.9rem;line-height:1;padding:0 2px;min-width:20px;min-height:20px;-webkit-tap-highlight-color:transparent}
+.blank-tag button:hover{color:#dc2626}
+.edit-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+/* ---------- note ---------- */
+.note-section{padding:0 15px 13px;border-top:1px solid #f1f5f9;padding-top:10px;margin-top:2px}
+.note-section label{font-size:.77rem;font-weight:700;color:#475569;display:block;margin-bottom:5px}
+.note-section textarea{width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;font-size:16px;resize:vertical;outline:none;font-family:inherit}
+.note-section textarea:focus{border-color:#6366f1;box-shadow:0 0 0 3px #e0e7ff}
+/* ---------- save indicator ---------- */
+.save-ind{font-size:.72rem;padding:3px 8px;border-radius:99px;display:inline-block}
+.save-ind.ok{background:#d1fae5;color:#065f46}
+.save-ind.saving{background:#fef3c7;color:#78350f}
+.save-ind.err{background:#fee2e2;color:#7f1d1d}
+/* ---------- manual override buttons ---------- */
+.blank.manual-ok-state{background:#dbeafe;border-color:#3b82f6;color:#1e3a5f}
+.blank.manual-ng-state{background:#fee2e2;border-color:#f87171;color:#7f1d1d}
+.ainput.manual-ok-state{border-color:#3b82f6;background:#dbeafe}
+.ainput.manual-ng-state{border-color:#f87171;background:#fee2e2}
+.vchip.manual-ok{background:#2563eb;color:#fff}
+.vchip.manual-ng{background:#dc2626;color:#fff}
+.manual-btns{display:flex;gap:4px;flex-shrink:0}
+.mbtn{border-radius:6px;padding:5px 9px;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:32px;line-height:1.2;border:1.5px solid}
+.mbtn.ok{border-color:#d1d5db;background:#fff;color:#9ca3af}
+.mbtn.ok:hover{border-color:#10b981;color:#059669;background:#f0fdf4}
+.mbtn.ok.active{border-color:#10b981;color:#059669;background:#d1fae5;cursor:default}
+.mbtn.ng{border-color:#d1d5db;background:#fff;color:#9ca3af}
+.mbtn.ng:hover{border-color:#f87171;color:#dc2626;background:#fff1f2}
+.mbtn.ng.active{border-color:#f87171;color:#dc2626;background:#fee2e2;cursor:default}
+/* ---------- blank flag (苦手フラグ) ---------- */
+.blank.bflagged{outline:2px solid #f97316;outline-offset:1px;cursor:pointer}
+.blank.bflagged.h{background:#fff7ed;border-color:#fb923c}
+.bflag-icon{font-size:.55em;vertical-align:super;margin-left:1px;color:#f97316}
+.anum-wrap{display:flex;align-items:center;gap:3px;width:40px;flex-shrink:0}
+.anum-flag{background:none;border:none;cursor:pointer;font-size:.78rem;padding:0;line-height:1;color:#e2e8f0;transition:color .1s;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.anum-flag.on{color:#f97316}
+.anum-flag:hover{color:#fb923c}
+.ans-row.bflagged-row{background:#fff7ed;border-radius:6px;padding:3px 5px 3px 3px;margin-left:-5px;border-left:3px solid #fb923c}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 20px;border-radius:99px;font-size:.82rem;font-weight:600;z-index:9999;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.25);white-space:nowrap}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+</head>
+<body>
+<div id="root"><div style="padding:40px;text-align:center;color:#94a3b8">読み込み中...</div></div>
+<script>
+// Pure vanilla JS — no JSX, no Babel, no build step
+// Uses React 18 UMD via CDN createElement API
+
+const e = React.createElement;
+const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+/* ============================================================  DATA  */
+const RAW_CARDS = [
+  { title:"Formation of Lawyer-Client Relationship:", lines:[[0,"The lawyer-client relationship is formed when (i) a person seeks assistance from L and (ii) L appears to give the assistance."],[1,"If the client reasonably believes that there is a lawyer-client relationship, then L has professional obligations to that client."]], blanks:[[0,"a person seeks assistance from L"],[0,"L appears to give the assistance"],[1,"reasonably believes"]] },
+  { title:"Assisting Criminal or Fraudulent Conduct:", lines:[[0,"L shall not counsel or assist a client to engage in criminal or fraudulent conduct. L may discuss the legal consequences and explain that the conduct would be unlawful."],[1,"If the client insists on illegal assistance, L must withdraw."]], blanks:[[0,"counsel or assist"],[0,"criminal or fraudulent conduct"],[1,"must withdraw"]] },
+  { title:"Duty of Competence:", lines:[[0,"Under the ABA rule, L must represent the client with the legal knowledge, skill and thoroughness and preparation reasonably necessary. Under the CA rule, L must not intentionally, recklessly, or repeatedly fail to perform legal services with competence."],[1,"L without proper skill and knowledge can still represent competently, if he can (i) learn the necessary skill and knowledge without undue delay or (ii) associate with other competent lawyers."]], blanks:[[0,"legal knowledge, skill and thoroughness and preparation"],[0,"intentionally, recklessly, or repeatedly"],[1,"without undue delay"],[1,"associate with other competent lawyers"]] },
+  { title:"Duty of Communication:", lines:[[0,"L must reasonably consult with the client and keep the client informed of the status of the case."]], blanks:[[0,"reasonably consult with the client"],[0,"keep the client informed of the status"]] },
+  { title:"Scope of Representation:", lines:[[0,"L must abide by the client's substantive decisions to settle, plea, or waive jury trial, etc., after L has consulted with the client."]], blanks:[[0,"substantive decisions"],[0,"settle, plea, or waive jury trial"]] },
+  { title:"Duty of Diligence:", lines:[[0,"L must promptly and zealously pursue her case to completion."]], blanks:[[0,"promptly and zealously"]] },
+  { title:"Duty of Confidentiality:", lines:[[0,"L cannot reveal information relating to the representation of a client without her informed consent."]], blanks:[[0,"information relating to the representation"],[0,"informed consent"]] },
+  { title:"Duty of Confidentiality Exceptions:", lines:[[1,"Preventing Death: L must reveal confidential info if it is necessary to prevent or substantial bodily harm (ABA). L must first make a good faith effort to persuade the client. Disclosure is not \"must\" but optional (CA)."],[1,"Preventing a Crime: L may disclose confidential info if it is necessary to prevent the client from committing a crime or fraud (ABA only)."],[1,"Securing Legal Advice: L may disclose confidential info if it is necessary to secure legal advice about ethical duties (ABA only)."],[1,"Dispute with Client: L may disclose confidential info if it is necessary to establish a claim or defense against the client in a dispute with client (ABA and CA)."],[1,"Compliance with Law: L may disclose confidential info if it is necessary to comply with another law or court order (CA: if compelled by court order)."]], blanks:[[0,"must reveal"],[0,"substantial bodily harm"],[1,"prevent the client from committing a crime or fraud"],[2,"secure legal advice about ethical duties"],[3,"establish a claim or defense against the client"]] },
+  { title:"Duty of Confidentiality (Preventing Inadvertent Disclosure):", lines:[[0,"L must make reasonable efforts to prevent (i) inadvertent or unauthorized disclosure of, or (ii) unauthorized access to, the client's confidential info (e.g., internet security)."]], blanks:[[0,"reasonable efforts"],[0,"inadvertent or unauthorized disclosure"],[0,"unauthorized access"]] },
+  { title:"Inadvertent Disclosure of Confidential Information:", lines:[[0,"If L received a document that she knows was inadvertently sent, she must stop reading, notify opposing counsel and return it to the opposing counsel. L may not use it for her advantage."]], blanks:[[0,"stop reading, notify opposing counsel and return it"],[0,"may not use it for her advantage"]] },
+  { title:"Duty to Safeguard Property:", lines:[[0,"L lawyer must safeguard her client's property by labeling and storing it in a safe place."],[1,"Money held for the client must be place in a client trust account."]], blanks:[[0,"labeling and storing it in a safe place"],[1,"client trust account"]] },
+  { title:"Duty of Loyalty:", lines:[[0,"L has duty of loyalty that requires L to act in the client's best interest all the time, and to avoid conflicts of interest."]], blanks:[[0,"client's best interest"],[0,"avoid conflicts of interest"]] },
+  { title:"Concurrent Conflict of Interest:", lines:[[0,"L owes duty of loyalty to his client and must not represent a client if there is conflict of interest. Conflict of interest exists when (i) the representation of one client is directly adverse to another client, or (ii) there is a significant risk that the representation of one client is materially limited by the lawyer's responsibilities to another client, former client, or a third person, or by L's personal interest."]], blanks:[[0,"directly adverse to another client"],[0,"significant risk"],[0,"materially limited"]] },
+  { title:"Addressing Conflict of Interest:", lines:[[1,"ABA: L can represent a client despite concurrent conflict of interest if (i) L reasonably believes that he can competently and diligently represent each affected client, (ii) the representation is not prohibited by law, (iii) the clients are not asserting a claim against each other in the same litigation, (iv) each client gives informed consent, confirmed in writing."],[1,"CA: Same as ABA, except that it requires \"informed written consent\", i.e., both L's disclosure and the client's consent must be in writing."]], blanks:[[0,"competently and diligently represent each affected client"],[0,"not prohibited by law"],[0,"informed consent, confirmed in writing"],[1,"informed written consent"]] },
+  { title:"Conflict of Interest (Imputed Conflicts):", lines:[[0,"A conflict for one attorney in a firm is imputed to all other attorneys in the firm unless the conflict is"],[1,"(i) based on a personal interest of the conflicted attorney or"],[1,"(ii) based on a former client at a prior firm, provided that conflicted attorney is timely screened, and the former client is given a written notice of screening procedure."],[1,"Client can waive imputed disqualification with informed written consent."]], blanks:[[0,"imputed to all other attorneys"],[1,"personal interest"],[2,"timely screened"],[3,"informed written consent"]] },
+  { title:"Conflict of Interest (Former Lawyer for Government):", lines:[[0,"A former Gov lawyer shall not represent a client on a matter in which he participated personally and substantially as a Gov employee, unless the Gov gives informed written consent."]], blanks:[[0,"personally and substantially"],[0,"informed written consent"]] },
+  { title:"Transactions with a Client & Financial Interests Adverse to Client:", lines:[[0,"L shall not enter into a business transaction with a client or knowingly acquire an interest adverse to the client unless: (i) the terms are fair and reasonable to the client, (ii) fully disclosed in understandable writing, (iii) the client is encouraged to seek independent counsel, and (iv) the client gives informed written consent."]], blanks:[[0,"fair and reasonable"],[0,"fully disclosed in understandable writing"],[0,"encouraged to seek independent counsel"],[0,"informed written consent"]] },
+  { title:"Proprietary Interest in a Case:", lines:[[0,"L shall not acquire a proprietary interest the cause action, except (i) a lien to secure legal fees and (ii) a reasonable contingent fee."]], blanks:[[0,"a lien to secure legal fees"],[0,"a reasonable contingent fee"]] },
+  { title:"Use of Current Client's Information:", lines:[[0,"L may not use info relating to the representation of a client to her disadvantage, unless she gives informed consent."],[1,"Such use of info may be the violation of duty of loyalty, duty of confidentiality."]], blanks:[[0,"to her disadvantage"],[0,"informed consent"]] },
+  { title:"Gifts from a Client:", lines:[[0,"L may not solicit a substantial gift from a client or prepare an instrument giving L or his relatives a gift, unless the client is related to the beneficiary."]], blanks:[[0,"solicit a substantial gift"],[0,"related to the beneficiary"]] },
+  { title:"Financial Assistance to Clients:", lines:[[1,"ABA: L must not provide financial assistance to a client in connection with litigation, except that (i) L may advance court costs and expenses of litigation in contingency cases, and (ii) L may pay court costs and expenses of litigation on behalf of an indigent client."],[1,"California: L may lend money to a client for any purposes if the client gives written promise to repay the loan. However, L may not \"buy\" a potential client with a promise to pay the potential client's debts."]], blanks:[[0,"advance court costs and expenses of litigation"],[0,"indigent client"],[1,"written promise to repay the loan"]] },
+  { title:"Payment of Legal Fees by a Third-Party:", lines:[[1,"ABA: L must not accept compensation from 3rd parties unless (i) the client gives informed consent, (ii) there is no interference with L's independence of professional judgment or the lawyer-client relationship, and (iii) information relating to the representation remains confidential."],[1,"CA: Same as ABA, except that it requires informed \"written\" consent."]], blanks:[[0,"informed consent"],[0,"no interference with L's independence of professional judgment"],[0,"remains confidential"],[1,"informed \"written\" consent"]] },
+  { title:"Limiting Liabilities to Client:", lines:[[0,"L may not agree to limit L's liability to the client unless client is represented by independent counsel."],[1,"CA: L must not prospectively limit liability to a client, without any exception."]], blanks:[[0,"represented by independent counsel"],[1,"without any exception"]] },
+  { title:"Settling Liabilities to Client:", lines:[[0,"L may not settle a claim or potential claim for his liability with a client unless the client (i) is advised in writing to seek independent counsel and (ii) is given a reasonable opportunity to do so."],[1,"CA: The client must actually be represented by independent counsel."]], blanks:[[0,"advised in writing to seek independent counsel"],[0,"reasonable opportunity"],[1,"must actually be represented"]] },
+  { title:"Sexual Relations with Clients:", lines:[[0,"L must not have a sexual relationship with a client (even if consensual) except that L and the client had a consensual sexual relationship before the lawyer-client relationship began. (Both ABA and California)"]], blanks:[[0,"even if consensual"],[0,"before the lawyer-client relationship began"]] },
+  { title:"Organization as Client:", lines:[[0,"L must act in the best interest of the entity, not an employee."],[1,"L may represent both the entity and its employee, if there is no conflict."]], blanks:[[0,"best interest of the entity"],[1,"no conflict"]] },
+  { title:"Organization as Client (Reporting Violations):", lines:[[0,"If an employee engages in an action that may cause substantial injury to the organization, L shall report up to a higher authority in the organization. If the highest authority fails to take action,"],[1,"ABA: L may report out and reveal information, even if confidential, if it is necessary to prevent the injury."],[1,"CA: L may not reveal confidential information unless it is necessary to prevent death or substantial bodily harm."]], blanks:[[0,"report up to a higher authority"],[1,"report out and reveal information"],[2,"prevent death or substantial bodily harm"]] },
+  { title:"Mandatory Withdrawal:", lines:[[1,"ABA: L must withdraw if (i) the representation would result in violation of ethical rules or other laws, (ii) L's ability is impaired because of his mental or physical condition, or (iii) L is discharged."],[1,"CA: L must withdraw if (i) the representation would result in violation of ethical rules, (ii) L's ability is impaired because of his mental or physical condition, or (iii) L is discharged, or (iv) L knows that the client is acting without probable cause or to harass another person."]], blanks:[[0,"violation of ethical rules or other laws"],[0,"impaired"],[0,"discharged"],[1,"without probable cause or to harass another person"]] },
+  { title:"Permissive Withdrawal:", lines:[[0,"L may withdraw from representation when"],[1,"The client does not fulfill his obligation (e.g., paying legal fees) and has been given a notice that L will withdraw unless the client fulfills his obligation,"],[1,"The client insists on action that is fraudulent or criminal,"],[1,"L can withdraw without material adverse effect to the client (ABA only), or"],[1,"Other good cause exists."],[1,"When L withdraws from representation, L must take steps to protect the client's interest, including returning (i) the client's papers and properties, and (ii) advanced fees not earned. L can retain a copy of the papers."]], blanks:[[1,"does not fulfill his obligation"],[2,"fraudulent or criminal"],[3,"without material adverse effect"],[5,"protect the client's interest"],[5,"advanced fees not earned"]] },
+  { title:"Duty of Candor to the Court:", lines:[[0,"L must not knowingly (i) make a false statement, (ii) fail to correct previous false statement, (iii) fail to disclose adverse legal authority, or (iv) offer false evidence."]], blanks:[[0,"make a false statement"],[0,"fail to disclose adverse legal authority"],[0,"offer false evidence"]] },
+  { title:"Witness Perjury:", lines:[[0,"L must not knowingly allow the witness to testify falsely."]], blanks:[[0,"knowingly allow the witness to testify falsely"]] },
+  { title:"Ex Parte Communications with the Court:", lines:[[0,"L must inform the court of all known material facts, including the facts adverse to his client."]], blanks:[[0,"all known material facts"],[0,"adverse to his client"]] },
+  { title:"Filing Frivolous Claims:", lines:[[0,"L shall not bring or defend a proceeding unless there is a good faith basis in law and fact for doing so that is not frivolous. However, it is not ethical violation to make a good faith argument to modify the existing case law."]], blanks:[[0,"good faith basis in law and fact"],[0,"good faith argument to modify the existing case law"]] },
+  { title:"Obstructing or Altering Evidence:", lines:[[0,"L may not unlawfully obstruct evidence, or destroy or conceal documents or other materials having evidentiary value."]], blanks:[[0,"unlawfully obstruct evidence"],[0,"destroy or conceal documents"]] },
+  { title:"Improper Influence:", lines:[[0,"L may not seek to influence jurors, judges, or other officials."]], blanks:[[0,"jurors, judges, or other officials"]] },
+  { title:"Proper Discovery Requests & Compliance:", lines:[[0,"L may not make frivolous discovery requests or fail to reasonably comply with proper discovery requests."]], blanks:[[0,"frivolous discovery requests"],[0,"reasonably comply"]] },
+  { title:"Payments to Witnesses:", lines:[[0,"L can pay W's reasonable expenses or expert witness fees."]], blanks:[[0,"reasonable expenses or expert witness fees"]] },
+  { title:"Lawyer as Witness:", lines:[[0,"L may not serve as a trial counsel if he is likely to be a necessary witness, unless the testimony relates to an uncontested issue or his legal services."]], blanks:[[0,"necessary witness"],[0,"uncontested issue or his legal services"]] },
+  { title:"Communication with a Represented Person:", lines:[[0,"L may not communicate with parties or witnesses known to be represented by another lawyer, unless (i) the other lawyer has consented or (ii) authorized by law or court order."]], blanks:[[0,"known to be represented by another lawyer"],[0,"the other lawyer has consented"],[0,"authorized by law or court order"]] },
+  { title:"Trial Publicity:", lines:[[0,"L may not make extrajudicial statements that could materially prejudice the case."]], blanks:[[0,"extrajudicial statements"],[0,"materially prejudice the case"]] },
+  { title:"Threat of Criminal, Administrative, or Disciplinary Charges:", lines:[[0,"L may not threat the opposing party and its counsel to bring criminal, administrative, or disciplinary charges to obtain an unfair advantage in a civil dispute. (CA only)"]], blanks:[[0,"criminal, administrative, or disciplinary charges"],[0,"unfair advantage in a civil dispute"]] },
+  { title:"General Fee Agreements (Reasonable Fees):", lines:[[1,"ABA: All fees must be reasonable considering factors such as time limitation, experience of lawyer, etc."],[1,"CA: The fees must not be unconscionable based on the same factors as ABA."],[0,"Fee agreements over \$1,000 must be in writing, unless the client is corporation, the client waived the requirement in writing, similar repeated services, etc."]], blanks:[[0,"reasonable"],[1,"unconscionable"],[2,"over \$1,000 must be in writing"]] },
+  { title:"Contingency Fee Agreements:", lines:[[0,"Under the ABA rule, contingent fee is not allowed for domestic cases and criminal cases. Under the California rule, contingent fee for domestic cases is allowed only when it does not promote divorce."],[1,"A contingent fee agreement must (i) be in writing, (ii) be signed by the client (in CA, be signed by both the lawyer and client), (iii) state the fee calculation method, (iv) state the expenses to be deducted, and (v) state whether such expenses will be deducted before or after the contingent fee calculated."]], blanks:[[0,"domestic cases and criminal cases"],[0,"does not promote divorce"],[1,"be in writing"],[1,"signed by the client"]] },
+  { title:"Fee Splitting:", lines:[[0,"L may split his fees with other lawyers in the same firm. L may split fees with lawyers in another firm only if"],[1,"ABA: (i) The division is proportionate to the services rendered or each lawyer assumes joint responsibility, (ii) client consents in writing, and (iii) the total fee is reasonable."],[1,"CA: (i) The lawyers enter into a written agreement, (ii) client consents in writing, (iii) the total fee is not increased because of the division."]], blanks:[[1,"proportionate to the services rendered"],[1,"joint responsibility"],[1,"client consents in writing"],[2,"not increased because of the division"]] },
+  { title:"Sharing Legal Fees with Non-Lawyers:", lines:[[0,"L may not share legal fees with a non-lawyer."],[1,"Paying fixed salary to paralegals or other staffs are allowed."]], blanks:[[0,"may not share legal fees with a non-lawyer"],[1,"fixed salary to paralegals"]] },
+  { title:"Advertising:", lines:[[0,"Advertising must be true and not misleading. Must contain the name and office address, and must be labeled as advertising material:"],[1,"CA: Ad may not contain a guarantee of results, promise of a quick settlement, \"no fee without recovery\" without warning that the client will be liable for costs."]], blanks:[[0,"true and not misleading"],[0,"labeled as advertising material"],[1,"guarantee of results"]] },
+  { title:"Solicitation of Clients:", lines:[[0,"L may not seek fee-paying work by initiating in-person, live telephone, or real-time electronic contact."]], blanks:[[0,"in-person, live telephone, or real-time electronic contact"]] },
+  { title:"Compensation for Recommending Lawyer's Services:", lines:[[1,"ABA: L shall not pay referral fees unless it is a qualified referral service."],[1,"California: L can make a gift for a past referrals so long as there is an understanding that the gift is not a consideration for future referrals."]], blanks:[[0,"qualified referral service"],[1,"gift for a past referrals"],[1,"not a consideration for future referrals"]] },
+  { title:"Law Firm with Non-lawyer:", lines:[[0,"L may not form a partnership with a non-lawyer if the partnership relates to the practice of law."]], blanks:[[0,"partnership with a non-lawyer"],[0,"relates to the practice of law"]] },
+  { title:"Unauthorized Practice of Law:", lines:[[0,"L shall not assist the unauthorized practice of law. The practice of law is anything that call for a professional judgment of a lawyer."],[1,"A non-lawyer shall not direct or control the lawyer's professional judgment."]], blanks:[[0,"professional judgment of a lawyer"],[1,"direct or control"]] },
+  { title:"Non-Lawyer Assistants:", lines:[[0,"L may delegate his task to a non-lawyer assistant, but he must supervise. L is responsible for the assistant's unethical conducts."]], blanks:[[0,"must supervise"],[0,"responsible for the assistant's unethical conducts"]] },
+  { title:"Employment of Disbarred Lawyer:", lines:[[0,"Disbarred lawyer is treated as non-lawyer."]], blanks:[[0,"treated as non-lawyer"]] },
+  { title:"Responsibilities of a Partner:", lines:[[0,"L is responsible for unethical conducts by other L, if he (i) knowingly ratifies the conduct, (ii) is a partner, (iii) or has direct supervisory authority."]], blanks:[[0,"knowingly ratifies the conduct"],[0,"direct supervisory authority"]] },
+  { title:"Responsibilities of a Subordinate Lawyer:", lines:[[0,"Subordinate L must follow all ethical rules even if his supervisor fails to do so."],[1,"Subordinate L is not liable for ethical violation unless if there is a genuine question whether the conduct ordered by the supervisor is unethical."]], blanks:[[0,"must follow all ethical rules"],[1,"genuine question"]] },
+  { title:"Reporting Ethical Violations:", lines:[[1,"ABA: L must report to the appropriate authority when she knows that (i) another lawyer has committed an ethical violation that (ii) raises a substantial question as to that lawyer's honesty, trustworthiness, or fitness as a lawyer."],[1,"CA: Reporting another L is allowed but not mandatory. CA lawyers must report themselves in specific cases, e.g., sued for malpractice 3 times in 12 months."]], blanks:[[0,"must report"],[0,"substantial question as to that lawyer's honesty, trustworthiness, or fitness"],[1,"allowed but not mandatory"],[1,"report themselves"]] },
+];
+
+/* ============================================================  HELPERS  */
+function dedupeSort(arr) {
+  const s = [...arr].sort((a,b)=>a.l-b.l||a.start-b.start||b.end-a.end);
+  const out = [];
+  for (const b of s) {
+    if (b.end <= b.start) continue;
+    const last = out[out.length-1];
+    if (last && last.l===b.l && b.start<last.end) continue;
+    out.push(b);
+  }
+  return out;
+}
+function buildDefaultBlanks(card) {
+  const out = [];
+  (card.blanks||[]).forEach(([l,t])=>{
+    const text = card.lines[l][1];
+    const start = text.indexOf(t);
+    if (start < 0) return;
+    out.push({l, start, end:start+t.length, text:t});
+  });
+  return dedupeSort(out);
+}
+const CARDS = RAW_CARDS.map((c,i)=>({
+  id: i+1,
+  title: c.title,
+  lines: c.lines.map(([indent,text])=>({indent,text})),
+  defaultBlanks: buildDefaultBlanks(c),
+}));
+const TOTAL = CARDS.length;
+const BATCH = 5;
+
+function tokenize(s) {
+  return (s||"").toLowerCase().replace(/[.,;:!?()\[\]"'""''`]/g," ").split(/\s+/).filter(Boolean);
+}
+function gradeOne(user, correct) {
+  const c = tokenize(correct);
+  if (user.trim()!=="" && tokenize(user).join(" ")===tokenize(correct).join(" "))
+    return {verdict:"exact", matched:c.length, total:c.length};
+  const u = tokenize(user);
+  const pool = {};
+  u.forEach(w=>(pool[w]=(pool[w]||0)+1));
+  let matched = 0;
+  c.forEach(w=>{if(pool[w]>0){matched++;pool[w]--;}});
+  if (matched>0) return {verdict:"partial", matched, total:c.length};
+  return {verdict:"wrong", matched:0, total:c.length};
+}
+function numberedBlanks(blanks) {
+  return [...blanks].sort((a,b)=>a.l-b.l||a.start-b.start).map((b,i)=>({...b,num:i+1}));
+}
+
+/* ============================================================  JSONBIN  */
+const LS_KEY = "pr_jsonbin_key";
+const LS_BIN = "pr_jsonbin_bin";
+async function remoteLoad(key,bin) {
+  if (!key||!bin) return null;
+  try {
+    const r = await fetch("https://api.jsonbin.io/v3/b/"+bin+"/latest",{headers:{"X-Master-Key":key}});
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j.record||null;
+  } catch { return null; }
+}
+async function remoteSave(key,bin,data) {
+  if (!key||!bin) return false;
+  try {
+    const r = await fetch("https://api.jsonbin.io/v3/b/"+bin,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":key},body:JSON.stringify(data)});
+    return r.ok;
+  } catch { return false; }
+}
+async function remoteCreate(key,data) {
+  if (!key) return null;
+  try {
+    const r = await fetch("https://api.jsonbin.io/v3/b",{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":key,"X-Bin-Name":"PR Study App","X-Bin-Private":"true"},body:JSON.stringify(data)});
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j.metadata&&j.metadata.id ? j.metadata.id : null;
+  } catch { return null; }
+}
+
+/* ============================================================  COMPONENTS  */
+function StarIcon({filled}) {
+  return e("svg",{viewBox:"0 0 24 24",width:13,height:13,fill:filled?"currentColor":"none",stroke:"currentColor",strokeWidth:2},
+    e("path",{strokeLinejoin:"round",d:"M12 3.5l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 17.9 6.99 20.5l1-5.8-4.2-4.1 5.8-.85z"})
+  );
+}
+
+function App() {
+  const [apiKey, setApiKey] = useState(()=>localStorage.getItem(LS_KEY)||"");
+  const [binId, setBinId] = useState(()=>localStorage.getItem(LS_BIN)||"");
+  const [saveStatus, setSaveStatus] = useState("ok");
+  const [meta, setMeta] = useState({});
+  // progress: cursor=card index (0-based), reviewQueue=null|id[], reviewDoneSet=id[]
+  const [progress, setProgress] = useState({cursor:0,reviewQueue:null,reviewDoneSet:[]});
+  const [loaded, setLoaded] = useState(false);
+  const [tab, setTab] = useState("study");
+  const [mode, setMode] = useState("study");
+  const [answers, setAnswers] = useState({});
+  const [results, setResults] = useState(null);
+  const [reveal, setReveal] = useState(false);
+  const [filter, setFilter] = useState("all");
+  const [sortMode, setSortMode] = useState("number");
+  const [query, setQuery] = useState("");
+  const [toast, setToast] = useState("");
+  const saveTimer = useRef(null);
+  const inputRefs = useRef({});
+
+  // load
+  useEffect(()=>{
+    (async()=>{
+      const key=localStorage.getItem(LS_KEY)||"";
+      const bin=localStorage.getItem(LS_BIN)||"";
+      if (key&&bin) {
+        const data = await remoteLoad(key,bin);
+        if (data) {
+          if (data.meta) setMeta(data.meta);
+          if (data.progress) setProgress(p=>({...p,...data.progress}));
+        }
+      }
+      setLoaded(true);
+    })();
+  },[]);
+
+  const triggerSave = useCallback((nm, np)=>{
+    if (!loaded) return;
+    const key=localStorage.getItem(LS_KEY)||"";
+    const bin=localStorage.getItem(LS_BIN)||"";
+    if (!key||!bin){setSaveStatus("err");return;}
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    setSaveStatus("saving");
+    saveTimer.current = setTimeout(async()=>{
+      const ok = await remoteSave(key,bin,{v:2,meta:nm,progress:np});
+      setSaveStatus(ok?"ok":"err");
+    },700);
+  },[loaded]);
+
+  const updateMeta = useCallback((id,patch)=>{
+    setMeta(prev=>{
+      const next={...prev,[id]:{...prev[id],...patch}};
+      setProgress(pp=>{triggerSave(next,pp);return pp;});
+      return next;
+    });
+  },[triggerSave]);
+
+  const updateProgress = useCallback((patch)=>{
+    setProgress(prev=>{
+      const next={...prev,...patch};
+      setMeta(mm=>{triggerSave(mm,next);return mm;});
+      return next;
+    });
+  },[triggerSave]);
+
+  const flash = useCallback(m=>{setToast(m);setTimeout(()=>setToast(""),2400);},[]);
+
+  const {cursor,reviewQueue,reviewDoneSet} = progress;
+
+  const currentCardId = useMemo(()=>{
+    if (reviewQueue) {
+      const rem = reviewQueue.filter(id=>!reviewDoneSet.includes(id));
+      if (rem.length===0) return reviewQueue[0];
+      // _reviewFocus が有効なら優先
+      const focus = progress._reviewFocus;
+      if (focus && rem.includes(focus)) return focus;
+      return rem[0];
+    }
+    return CARDS[Math.min(cursor,TOTAL-1)].id;
+  },[progress]);
+
+  const card = CARDS[currentCardId-1];
+  const effBlanks = useCallback(id=>(meta[id]&&meta[id].blanks ? meta[id].blanks : CARDS[id-1].defaultBlanks),[meta]);
+  const cardBlanks = useMemo(()=>numberedBlanks(effBlanks(currentCardId)),[currentCardId,effBlanks]);
+  const blanksByLine = useMemo(()=>{
+    const m={};
+    cardBlanks.forEach(b=>{(m[b.l]=m[b.l]||[]).push(b);});
+    Object.values(m).forEach(arr=>arr.sort((a,b)=>a.start-b.start));
+    return m;
+  },[cardBlanks]);
+
+  useEffect(()=>{setMode("study");setAnswers({});setResults(null);setReveal(false);},[currentCardId]);
+
+  const isReviewRound = !!reviewQueue;
+  const reviewRemaining = isReviewRound ? reviewQueue.filter(id=>!reviewDoneSet.includes(id)) : [];
+  const reviewDone = isReviewRound && reviewRemaining.length===0;
+
+  const visible = useMemo(()=>{
+    let list = CARDS.slice();
+    if (filter==="flagged") list=list.filter(c=>meta[c.id]&&meta[c.id].flag);
+    if (query.trim()) {
+      const q=query.toLowerCase();
+      list=list.filter(c=>(c.title+" "+c.lines.map(l=>l.text).join(" ")).toLowerCase().includes(q));
+    }
+    if (sortMode==="flag") list=[...list].sort((a,b)=>((meta[b.id]&&meta[b.id].flag?1:0)-(meta[a.id]&&meta[a.id].flag?1:0))||a.id-b.id);
+    return list;
+  },[meta,filter,sortMode,query]);
+  const flaggedCount = CARDS.filter(c=>meta[c.id]&&meta[c.id].flag).length;
+
+  function goNext() {
+    if (reviewQueue) {
+      // 復習中: 未完了カードの中で現在の次へ
+      const rem = reviewQueue.filter(id=>!reviewDoneSet.includes(id));
+      const idx = rem.indexOf(currentCardId);
+      if (idx < rem.length-1) updateProgress({cursor,reviewQueue,reviewDoneSet,_reviewFocus:rem[idx+1]});
+      return;
+    }
+    const next = cursor+1;
+    if (next>=TOTAL) return;
+    const justFinishedBatch = (cursor+1)%BATCH===0;
+    if (justFinishedBatch) {
+      const start=cursor+1-BATCH;
+      const wrongIds=[];
+      for(let i=start;i<=cursor;i++){
+        const cid=CARDS[i].id;
+        const lr=meta[cid]&&meta[cid].lastResult;
+        if(lr&&!lr.allCorrect) wrongIds.push(cid);
+      }
+      if(wrongIds.length>0){
+        updateProgress({cursor:next,reviewQueue:wrongIds,reviewDoneSet:[]});
+        return;
+      }
+    }
+    updateProgress({cursor:next,reviewQueue:null,reviewDoneSet:[]});
+  }
+  function goPrev() {
+    if (reviewQueue) {
+      // 復習中: 未完了カードの中で現在の前へ
+      const rem = reviewQueue.filter(id=>!reviewDoneSet.includes(id));
+      const idx = rem.indexOf(currentCardId);
+      if (idx > 0) updateProgress({cursor,reviewQueue,reviewDoneSet,_reviewFocus:rem[idx-1]});
+      return;
+    }
+    if (cursor<=0) return;
+    updateProgress({cursor:cursor-1,reviewQueue:null,reviewDoneSet:[]});
+  }
+
+  function grade() {
+    const r={};
+    // 一部一致も誤答扱い: exact のみ正解
+    let allCorrect=true;
+    cardBlanks.forEach(b=>{
+      const res=gradeOne(answers[b.num]||"",b.text);
+      r[b.num]=res;
+      if(res.verdict!=="exact") allCorrect=false;
+    });
+    setResults(r);
+    setReveal(false);
+    updateMeta(currentCardId,{lastResult:{allCorrect,ts:Date.now()}});
+    if(isReviewRound&&allCorrect){
+      updateProgress({cursor,reviewQueue,reviewDoneSet:[...reviewDoneSet,currentCardId]});
+    }
+  }
+  function resetAnswers(){setAnswers({});setResults(null);setReveal(false);}
+
+  function addBlankFromSelection() {
+    const sel=window.getSelection();
+    if(!sel||sel.rangeCount===0||!sel.toString().trim()){flash("本文テキストを選択してください");return;}
+    const range=sel.getRangeAt(0);
+    const startEl=range.startContainer.parentElement&&range.startContainer.parentElement.closest("[data-line]");
+    const endEl=range.endContainer.parentElement&&range.endContainer.parentElement.closest("[data-line]");
+    if(!startEl||startEl!==endEl){flash("伏字は1行の中で選択してください");return;}
+    const l=parseInt(startEl.getAttribute("data-line"),10);
+    let start=range.startOffset,end=range.endOffset;
+    if(start>end){const t=start;start=end;end=t;}
+    const text=card.lines[l].text.slice(start,end);
+    if(!text.trim()){flash("空白のみは選択できません");return;}
+    const cur=effBlanks(currentCardId).map(b=>({...b}));
+    cur.push({l,start,end,text});
+    updateMeta(currentCardId,{blanks:dedupeSort(cur)});
+    sel.removeAllRanges();
+    flash("伏字を追加しました");
+  }
+  function removeBlank(target){
+    const cur=effBlanks(currentCardId).filter(b=>!(b.l===target.l&&b.start===target.start&&b.end===target.end));
+    updateMeta(currentCardId,{blanks:cur});
+  }
+  function resetBlanksToDefault(){updateMeta(currentCardId,{blanks:undefined});flash("初期設定に戻しました");}
+  function clearAllBlanks(){updateMeta(currentCardId,{blanks:[]});flash("すべての伏字を解除しました");}
+
+  async function handleSaveSettings(){
+    const key=apiKey.trim();
+    if(!key){flash("APIキーを入力してください");return;}
+    localStorage.setItem(LS_KEY,key);
+    setSaveStatus("saving");
+    let useBin=binId.trim();
+    if(!useBin){
+      flash("新しいBinを作成中...");
+      useBin=await remoteCreate(key,{v:2,meta,progress});
+      if(!useBin){setSaveStatus("err");flash("Bin作成失敗。APIキーを確認してください");return;}
+      setBinId(useBin);
+      localStorage.setItem(LS_BIN,useBin);
+    } else {
+      localStorage.setItem(LS_BIN,useBin);
+    }
+    const ok=await remoteSave(key,useBin,{v:2,meta,progress});
+    setSaveStatus(ok?"ok":"err");
+    flash(ok?"設定を保存しました":"保存失敗。APIキーとBin IDを確認してください");
+  }
+
+  function manualCorrect(num) {
+    const base = results || (()=>{
+      const r={};
+      cardBlanks.forEach(b=>{ r[b.num]=gradeOne(answers[b.num]||"",b.text); });
+      return r;
+    })();
+    const next = {...base, [num]:{verdict:"exact", matched:1, total:1, manual:true}};
+    setResults(next);
+    const allCorrect = Object.values(next).every(r=>r.verdict==="exact");
+    updateMeta(currentCardId,{lastResult:{allCorrect,ts:Date.now()}});
+    if(isReviewRound&&allCorrect){
+      updateProgress({cursor,reviewQueue,reviewDoneSet:[...reviewDoneSet,currentCardId]});
+    }
+  }
+
+  function manualWrong(num) {
+    const base = results || (()=>{
+      const r={};
+      cardBlanks.forEach(b=>{ r[b.num]=gradeOne(answers[b.num]||"",b.text); });
+      return r;
+    })();
+    const next = {...base, [num]:{verdict:"wrong", matched:0, total:1, manual:true}};
+    setResults(next);
+    const allCorrect = Object.values(next).every(r=>r.verdict==="exact");
+    updateMeta(currentCardId,{lastResult:{allCorrect,ts:Date.now()}});
+    // 復習中で正解→誤答に戻した場合、doneSetから除外
+    if(isReviewRound && reviewDoneSet.includes(currentCardId)){
+      updateProgress({cursor,reviewQueue,reviewDoneSet:reviewDoneSet.filter(id=>id!==currentCardId)});
+    }
+  }
+
+  /* ---- blank (設問) フラグ ---- */
+  const blankFlags = useMemo(()=>(meta[currentCardId]&&meta[currentCardId].blankFlags)||{},[meta,currentCardId]);
+  function toggleBlankFlag(num){
+    const cur=(meta[currentCardId]&&meta[currentCardId].blankFlags)||{};
+    const next={...cur,[num]:!cur[num]};
+    // false になったキーは削除してすっきり保持
+    if(!next[num]) delete next[num];
+    updateMeta(currentCardId,{blankFlags:next});
+  }
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const canGoNext = reviewQueue
+    ? (()=>{ const rem=reviewQueue.filter(id=>!reviewDoneSet.includes(id)); return rem.indexOf(currentCardId)<rem.length-1; })()
+    : cursor<TOTAL-1;
+  const canGoPrev = reviewQueue
+    ? (()=>{ const rem=reviewQueue.filter(id=>!reviewDoneSet.includes(id)); return rem.indexOf(currentCardId)>0; })()
+    : cursor>0;
+  const progPct=Math.round((cursor/TOTAL)*100);
+  const isCustom=!!(meta[currentCardId]&&meta[currentCardId].blanks);
+
+  /* ---- render helpers ---- */
+  function renderBlank(b) {
+    const res=results&&results[b.num];
+    const words=tokenize(b.text).length;
+    const wCh=Math.min(Math.max(b.text.length,5),50);
+    const isBFlagged=!!blankFlags[b.num];
+    const isManualOk = res&&res.verdict==="exact"&&res.manual;
+    const isManualNg = res&&res.verdict==="wrong"&&res.manual;
+    let cls="blank ";
+    if(reveal) cls+="revealed";
+    else if(isManualOk) cls+="manual-ok-state";
+    else if(isManualNg) cls+="manual-ng-state";
+    else if(res) cls+=res.verdict;
+    else cls+="h";
+    if(isBFlagged) cls+=" bflagged";
+    const content = reveal ? b.text : res ? (answers[b.num]||"—") : "\u00a0".repeat(Math.max(1,Math.floor(wCh*0.5)));
+    return e("span",{key:"b"+b.start,className:cls,
+      onClick:()=>toggleBlankFlag(b.num),
+      style:Object.assign(
+        {cursor:"pointer"},
+        (!res&&!reveal)?{minWidth:wCh+"ch",display:"inline-flex",alignItems:"baseline"}:{display:"inline-flex",alignItems:"baseline"}
+      ),
+      title:(isBFlagged?"★苦手フラグあり — ":"クリックで苦手フラグ / ")+(res?(res.verdict==="exact"?"完全一致":res.verdict==="partial"?"一部一致":"不正解"):words+"語")},
+      e("span",{className:"bnum"},"("+b.num+")"),
+      content,
+      (!res&&!reveal)?e("span",{className:"bhint"},words+"語"):null,
+      isBFlagged?e("span",{className:"bflag-icon"},"★"):null
+    );
+  }
+
+  function renderStudyLine(lineIdx) {
+    const {indent,text}=card.lines[lineIdx];
+    const lb=blanksByLine[lineIdx]||[];
+    const parts=[];
+    let cur=0;
+    lb.forEach(b=>{
+      if(b.start>cur) parts.push(e("span",{key:"t"+cur},text.slice(cur,b.start)));
+      parts.push(renderBlank(b));
+      cur=b.end;
+    });
+    if(cur<text.length) parts.push(e("span",{key:"t"+cur},text.slice(cur)));
+    return e("div",{key:"line"+lineIdx,className:"line-row",style:{paddingLeft:indent>1?(indent-1)*18:0}},
+      indent>0?e("span",{className:"line-dash"},"\u2013"):null,
+      e("div",{style:{flex:1}},parts)
+    );
+  }
+
+  function renderEditLine(lineIdx) {
+    const {indent,text}=card.lines[lineIdx];
+    return e("div",{key:"eline"+lineIdx,className:"line-row",style:{paddingLeft:indent>1?(indent-1)*18:0}},
+      indent>0?e("span",{className:"line-dash"},"\u2013"):null,
+      e("div",{"data-line":lineIdx,className:"edit-line",style:{flex:1}},text)
+    );
+  }
+
+  /* ---- sidebar card item ---- */
+  function renderCardItem(c) {
+    const m=meta[c.id]||{};
+    const active=c.id===currentCardId;
+    const bfCount=m.blankFlags?Object.values(m.blankFlags).filter(Boolean).length:0;
+    return e("button",{key:c.id,className:"card-item"+(active?" active":""),
+      onClick:()=>updateProgress({cursor:CARDS.findIndex(x=>x.id===c.id),reviewQueue:null,reviewDoneSet:[]})},
+      e("span",{className:"cnum"},c.id),
+      e("span",{className:"ctitle"},c.title.replace(/:\$/,"")),
+      e("span",{className:"cbadge"},
+        m.flag?e("span",{style:{color:"#d97706"}},e(StarIcon,{filled:true})):null,
+        bfCount>0?e("span",{style:{fontSize:".62rem",color:"#f97316",fontWeight:700},title:"苦手設問 "+bfCount+"個"},"★"+bfCount):null,
+        m.note&&m.note.trim()?e("span",{style:{fontSize:".66rem",color:"#94a3b8"}},"\u270E"):null,
+        m.lastResult?e("span",{style:{fontSize:".62rem",color:m.lastResult.allCorrect?"#059669":"#dc2626"}},m.lastResult.allCorrect?"\u2713":"\u2717"):null
+      )
+    );
+  }
+
+  /* ---- main render ---- */
+  return e("div",null,
+    // header
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:8,marginBottom:10}},
+      e("div",null,
+        e("div",{className:"app-title"},"Professional Responsibility"),
+        e("div",{className:"app-sub"},"穴埋め暗記カード — pp.22\u201324 / 全 "+TOTAL+" 枚")
+      ),
+      loaded?e("span",{className:"save-ind "+(saveStatus==="ok"?"ok":saveStatus==="saving"?"saving":"err")},
+        saveStatus==="ok"?"\u2713 保存済み":saveStatus==="saving"?"保存中\u2026":"\u26a0 保存失敗"
+      ):e("span",{className:"save-ind"},"\u8aad\u307f\u8fbc\u307f\u4e2d\u2026")
+    ),
+    e("div",{className:"progress-wrap"},
+      e("div",{className:"prog-label"},e("span",null,"進捗 "+(cursor+1)+" / "+TOTAL),e("span",null,progPct+"%")),
+      e("div",{className:"prog-bar"},e("div",{className:"prog-fill",style:{width:progPct+"%"}}))
+    ),
+    // tabs
+    e("div",{className:"tabs"},
+      e("button",{className:"tab"+(tab==="study"?" active":""),onClick:()=>setTab("study")},"学習"),
+      e("button",{className:"tab"+(tab==="settings"?" active":""),onClick:()=>setTab("settings")},"\u2699 設定 / 保存")
+    ),
+    // settings
+    tab==="settings"&&e("div",{className:"settings-box"},
+      e("h2",null,"JSONBin.io 連携設定"),
+      e("p",{style:{fontSize:".8rem",color:"#64748b",marginBottom:14,lineHeight:1.65}},
+        "JSONBin.io（無料）でキャッシュクリア後もデータを保持できます。",e("br"),
+        "① ",e("a",{href:"https://jsonbin.io",target:"_blank",rel:"noopener",style:{color:"#4f46e5"}},"jsonbin.io")," でアカウント作成",e("br"),
+        "② API Keys から Master Key をコピー",e("br"),
+        "③ 下に貼り付けて「保存・同期」→ Bin IDが自動発行されます"
+      ),
+      e("div",{className:"form-row"},
+        e("label",null,"Master Key (X-Master-Key)"),
+        e("input",{type:"password",value:apiKey,onChange:ev=>setApiKey(ev.target.value),placeholder:"\$2a\$10\$..."})
+      ),
+      e("div",{className:"form-row"},
+        e("label",null,"Bin ID（初回は空欄でOK、自動作成）"),
+        e("input",{type:"text",value:binId,onChange:ev=>setBinId(ev.target.value),placeholder:"64abc123..."}),
+        e("div",{className:"form-hint"},"Bin IDはブラウザにも保存されます。別デバイスでは同じKey+IDを入力してください。")
+      ),
+      e("button",{className:"btn primary",onClick:handleSaveSettings},"保存・同期")
+    ),
+    // study tab
+    tab==="study"&&e("div",{className:"study-layout"},
+      // sidebar
+      e("div",{className:"sidebar"},
+        // モバイルで開閉できるヘッダー（PCでは非表示）
+        e("div",{className:"sidebar-header sidebar-collapse",onClick:()=>setSidebarOpen(o=>!o)},
+          e("span",{className:"sidebar-header-txt"},"カード一覧 ("+visible.length+"/"+TOTAL+")"),
+          e("span",{className:"sidebar-arrow"+(sidebarOpen?" open":"")},"▼")
+        ),
+        // PC:常時展開 / モバイル:sidebarOpenで切替
+        e("div",{className:"sidebar-body"+(sidebarOpen?" open":"")},
+          e("div",{className:"sidebar-tools"},
+            e("input",{value:query,onChange:ev=>setQuery(ev.target.value),placeholder:"検索\u2026"}),
+            e("div",{className:"seg"},
+              e("button",{className:filter==="all"?"on":"",onClick:()=>setFilter("all")},"すべて"),
+              e("button",{className:filter==="flagged"?"on":"",onClick:()=>setFilter("flagged")},"\u2605 ("+flaggedCount+")")
+            ),
+            e("div",{className:"seg"},
+              e("button",{className:sortMode==="number"?"on":"",onClick:()=>setSortMode("number")},"番号順"),
+              e("button",{className:sortMode==="flag"?"on":"",onClick:()=>setSortMode("flag")},"フラグ先頭")
+            )
+          ),
+          e("div",{className:"card-list"},visible.map(renderCardItem),
+            visible.length===0&&e("div",{style:{padding:14,fontSize:".78rem",color:"#94a3b8"}},"該当なし")
+          )
+        )
+      ),
+      // card
+      e("div",{className:"card-area"},
+        // banners
+        isReviewRound&&!reviewDone&&e("div",{className:"review-banner"},
+          e("span",{style:{fontSize:"1.1rem"}},"⚠"),
+          e("div",{className:"review-banner-txt"},
+            "復習ラウンド — 誤答カード全問正解するまで繰り返します。残り "+reviewRemaining.length+" / "+reviewQueue.length+" 枚",
+            e("button",{className:"btn sm",style:{marginLeft:10},onClick:()=>updateProgress({cursor,reviewQueue:null,reviewDoneSet:[]})},"スキップ（非推奨）")
+          )
+        ),
+        reviewDone&&e("div",{className:"review-done"},
+          e("span",{style:{fontSize:"1.1rem"}},"✓"),
+          e("div",{className:"review-done-txt"},
+            "復習ラウンド完了！次の問題に進めます。",
+            e("button",{className:"btn sm primary",style:{marginLeft:10},
+              onClick:()=>updateProgress({cursor,reviewQueue:null,reviewDoneSet:[]})},"次へ進む →")
+          )
+        ),
+        // topbar
+        e("div",{className:"card-topbar"},
+          e("span",{className:"cid"},card.id),
+          e("h2",{className:"cheading"},card.title),
+          e("button",{
+            className:"flag-btn"+(meta[card.id]&&meta[card.id].flag?" on":""),
+            onClick:()=>updateMeta(card.id,{flag:!(meta[card.id]&&meta[card.id].flag)})
+          },e(StarIcon,{filled:!!(meta[card.id]&&meta[card.id].flag)})," フラグ"),
+          e("div",{className:"mode-seg"},
+            e("button",{className:mode==="study"?"on":"",onClick:()=>setMode("study")},"学習"),
+            e("button",{className:mode==="edit"?"on":"",onClick:()=>setMode("edit")},"伏字編集")
+          )
+        ),
+        // nav
+        e("div",{className:"card-nav"},
+          e("button",{className:"btn sm",onClick:goPrev,disabled:!canGoPrev},"← 前の問題"),
+          e("span",{className:"nav-info"},
+            isReviewRound
+              ? (()=>{
+                  const rem=reviewQueue.filter(id=>!reviewDoneSet.includes(id));
+                  const pos=rem.indexOf(currentCardId)+1;
+                  return "復習 "+pos+"/"+rem.length+"（未完了）";
+                })()
+              : (cursor+1)+" / "+TOTAL,
+            isCustom?e("span",{style:{fontSize:".68rem",color:"#94a3b8",marginLeft:6}},"（編集済み）"):null,
+            e("span",{style:{fontSize:".68rem",color:"#94a3b8",marginLeft:6}},"伏字"+cardBlanks.length+"個")
+          ),
+          e("button",{className:"btn sm",onClick:goNext,disabled:!canGoNext},"次の問題 →")
+        ),
+        // body
+        e("div",{className:"card-body"},
+          mode==="study"
+            ? e("div",{className:"card-lines"},card.lines.map((_,i)=>renderStudyLine(i)))
+            : e("div",null,
+                e("div",{className:"edit-hint"},"本文の隠したい語句を",e("b",null,"マウスで選択"),"して「選択範囲を伏字にする」を押してください。"),
+                e("div",{className:"card-lines"},card.lines.map((_,i)=>renderEditLine(i))),
+                e("div",{className:"edit-btns"},
+                  e("button",{className:"btn primary sm",onClick:addBlankFromSelection},"選択範囲を伏字にする"),
+                  e("button",{className:"btn sm",onClick:resetBlanksToDefault},"初期設定に戻す"),
+                  e("button",{className:"btn sm",onClick:clearAllBlanks},"すべて解除")
+                ),
+                cardBlanks.length>0&&e("div",{style:{marginTop:10}},
+                  e("div",{style:{fontSize:".74rem",fontWeight:700,color:"#475569",marginBottom:6}},"現在の伏字"),
+                  e("div",{className:"blank-tags"},
+                    cardBlanks.map(b=>e("span",{key:b.num,className:"blank-tag"},
+                      e("b",null,"("+b.num+")"),b.text,
+                      e("button",{onClick:()=>removeBlank(b),title:"解除"},"\xd7")
+                    ))
+                  )
+                )
+              )
+        ),
+        // answers
+        mode==="study"&&cardBlanks.length>0&&e("div",{className:"ans-section"},
+          e("div",{className:"grade-row",style:{marginTop:0,marginBottom:10}},
+            e("button",{className:"btn success",onClick:grade},"採点"),
+            e("button",{className:"btn",onClick:()=>setReveal(r=>!r)},reveal?"解答を隠す":"解答を表示"),
+            e("button",{className:"btn",onClick:resetAnswers},"リセット"),
+            e("span",{style:{width:1,alignSelf:"stretch",background:"#e2e8f0",margin:"0 4px",flexShrink:0}}),
+            e("button",{
+              className:"mbtn ok"+(results&&Object.values(results).every(r=>r.verdict==="exact")?" active":""),
+              onClick:()=>{
+                // 全設問を一括手動正解
+                const base = results || (()=>{ const r={}; cardBlanks.forEach(b=>{ r[b.num]=gradeOne(answers[b.num]||"",b.text); }); return r; })();
+                const next={};
+                cardBlanks.forEach(b=>{ next[b.num]={verdict:"exact",matched:1,total:1,manual:true}; });
+                setResults({...base,...next});
+                updateMeta(currentCardId,{lastResult:{allCorrect:true,ts:Date.now()}});
+                if(isReviewRound) updateProgress({cursor,reviewQueue,reviewDoneSet:[...new Set([...reviewDoneSet,currentCardId])]});
+              },
+              title:"このカード全体を正解とみなす"
+            },"\u2713 カード正解"),
+            e("button",{
+              className:"mbtn ng"+(results&&Object.values(results).some(r=>r.verdict==="wrong"&&r.manual)?" active":""),
+              onClick:()=>{
+                // 全設問を一括手動誤答
+                const base = results || (()=>{ const r={}; cardBlanks.forEach(b=>{ r[b.num]=gradeOne(answers[b.num]||"",b.text); }); return r; })();
+                const next={};
+                cardBlanks.forEach(b=>{ next[b.num]={verdict:"wrong",matched:0,total:1,manual:true}; });
+                setResults({...base,...next});
+                updateMeta(currentCardId,{lastResult:{allCorrect:false,ts:Date.now()}});
+                if(isReviewRound && reviewDoneSet.includes(currentCardId))
+                  updateProgress({cursor,reviewQueue,reviewDoneSet:reviewDoneSet.filter(id=>id!==currentCardId)});
+              },
+              title:"このカード全体を誤答とみなす"
+            },"\u2717 カード誤答")
+          ),
+          e("div",{className:"ans-title"},"解答欄"),
+          cardBlanks.map(b=>{
+            const res=results&&results[b.num];
+            const isManualOk=res&&res.verdict==="exact"&&res.manual;
+            const isManualNg=res&&res.verdict==="wrong"&&res.manual;
+            const inputCls="ainput "+(res?(isManualOk?"manual-ok-state":isManualNg?"manual-ng-state":res.verdict):"");
+            const isBFlagged=!!blankFlags[b.num];
+            return e("div",{key:b.num,className:"ans-row"+(isBFlagged?" bflagged-row":"")},
+              e("div",{className:"anum-wrap"},
+                e("button",{
+                  className:"anum-flag"+(isBFlagged?" on":""),
+                  onClick:()=>toggleBlankFlag(b.num),
+                  title:isBFlagged?"★ 苦手フラグ解除":"☆ 苦手フラグをつける"
+                },"★"),
+                e("span",{className:"anum"},"("+b.num+")")
+              ),
+              e("input",{
+                ref:el=>inputRefs.current[b.num]=el,
+                className:inputCls,
+                value:answers[b.num]||"",
+                onChange:ev=>setAnswers(a=>({...a,[b.num]:ev.target.value})),
+                onKeyDown:ev=>{
+                  if(ev.key==="Enter"){
+                    if(b.num<cardBlanks.length){const nx=inputRefs.current[b.num+1];if(nx)nx.focus();}
+                    else grade();
+                  }
+                },
+                placeholder:tokenize(b.text).length+" 語"
+              }),
+              res&&e("span",{className:"vchip "+(isManualOk?"manual-ok":isManualNg?"manual-ng":res.verdict)},
+                isManualOk?"手動正解":isManualNg?"手動誤答":res.verdict==="exact"?"完全一致":res.verdict==="partial"?"一部一致（要復習）":"不正解"
+              ),
+              reveal&&e("span",{className:"acorrect",title:b.text},"\u2192 "+b.text),
+              e("div",{className:"manual-btns"},
+                e("button",{
+                  className:"mbtn ok"+(res&&res.verdict==="exact"?" active":""),
+                  onClick:()=>{ if(!(res&&res.verdict==="exact"&&!res.manual)) manualCorrect(b.num); },
+                  title:"この設問を正解とみなす"
+                },"\u2713 正解"),
+                e("button",{
+                  className:"mbtn ng"+(res&&res.verdict==="wrong"&&res.manual?" active":""),
+                  onClick:()=>{ if(!(res&&res.verdict==="wrong"&&res.manual)) manualWrong(b.num); },
+                  title:"この設問を誤答とみなす"
+                },"\u2717 誤答")
+              )
+            );
+          }),
+          e("div",{className:"grade-row"},
+            results&&!isReviewRound&&Object.values(results).every(r=>r.verdict==="exact")&&
+              e("button",{className:"btn primary",onClick:goNext,disabled:!canGoNext},
+                canGoNext?"次の問題へ →":"（最後のカードです）"
+              ),
+            results&&isReviewRound&&Object.values(results).every(r=>r.verdict==="exact")&&
+              e("span",{style:{fontSize:".78rem",color:"#059669",fontWeight:700}},
+                "\u2713 正解！残り"+Math.max(0,reviewRemaining.length-1)+"枚"
+              )
+          ),
+          results&&e("div",{className:"score-sum"},
+            "結果：",
+            e("span",{className:"ec"},"完全一致 "+Object.values(results).filter(r=>r.verdict==="exact").length),
+            "／",
+            e("span",{className:"pc"},"一部一致（要復習） "+Object.values(results).filter(r=>r.verdict==="partial").length),
+            "／",
+            e("span",{className:"wc"},"不正解 "+Object.values(results).filter(r=>r.verdict==="wrong").length)
+          )
+        ),
+        // note
+        e("div",{className:"note-section"},
+          e("label",null,"メモ"),
+          e("textarea",{
+            value:(meta[card.id]&&meta[card.id].note)||"",
+            onChange:ev=>updateMeta(card.id,{note:ev.target.value}),
+            rows:2,placeholder:"このカードについてのメモ（自動保存）"
+          })
+        )
+      )
+    ),
+    // toast
+    toast&&e("div",{className:"toast"},toast)
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(e(App,null));
+
+</script>
+</body>
+</html>
